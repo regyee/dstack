@@ -1,9 +1,10 @@
 # Sync log
 
-Each check against [`cursor/plugins/pstack`](https://github.com/cursor/plugins/tree/main/pstack), newest first. A check with no upstream change gets an entry too.
+Each check against [`backnotprop/pstack`](https://github.com/backnotprop/pstack), newest first. Dstack-specific changes are recorded alongside upstream checks.
 
 | Date | Upstream | Result |
 |---|---|---|
+| 2026-12-24 | 0.15.51 @ `240423f` | Forked to `regyee/dstack`. Added the Dstack product-discovery, interaction-design, brief-review, and routing skills. Renamed plugin metadata and added installation and sync guidance. |
 | 2026-12-23 | 0.15.51 @ `aa9d1df` | Check on request. Pulled first; no new README edits on origin. No upstream change, no new issues or PRs. #25 not cut down yet; #18 still a draft; watched upstream PRs unchanged. (No check on 12-22: paused for a restart.) |
 | 2026-12-21 | 0.15.51 @ `aa9d1df` | No upstream change since the 0.15.51 sync. No new issues or PRs. #25 not cut down yet; #18 still a draft; watched upstream PRs unchanged. |
 | 2026-12-20 | 0.15.51 @ `aa9d1df` | No upstream change since the 0.15.51 sync. No new issues or PRs. #25 not cut down yet; #18 still a draft; watched upstream PRs unchanged. (Checks paused overnight for a machine restart.) |
