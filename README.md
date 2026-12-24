@@ -16,7 +16,7 @@ Install the Dstack plugin from this repository in Cursor, or install selected sk
 npx skills add regyee/dstack
 ```
 
-The Dstack skills prepare and review the product brief. Pstack's `/in-your-own-words` can check shared understanding, and `/poteto-mode` can take a ready feature through engineering design, implementation, and verification.
+The Dstack skills prepare and review the product brief. Pstack's `/in-your-own-words` can check shared understanding, and `/poteto-mode` can take a ready feature through engineering design, implementation, and verification. `/poteto-mode` also routes uncertain early product work to `/dstack-mode` before implementation.
 
 ## Upstream pstack guide
 
