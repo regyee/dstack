@@ -7,6 +7,8 @@ description: Turn a product brief into role-specific GUI tasks, actions, feedbac
 
 Translate a user problem into a workflow people can carry out in the product. Use this when a feature's purpose is broadly understood but its roles, GUI, or operating steps are unclear.
 
+Apply [Dstack usability](../dstack-usability/SKILL.md) as the design standard while shaping each role's interaction. Use the same standards later to evaluate the prototype or implemented workflow.
+
 ## Map the work to the interface
 
 For each relevant role and scenario, follow the work through:

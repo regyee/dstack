@@ -4,6 +4,7 @@ Each check against [`backnotprop/pstack`](https://github.com/backnotprop/pstack)
 
 | Date | Upstream | Result |
 |---|---|---|
+| 2026-12-25 | 0.15.51 @ `240423f` | Added the Dstack usability skill as both GUI design standards and evaluation criteria, plus a design/review playbook routed from Dstack mode and poteto-mode. Based on the user's operational summary of Steve Krug's usability principles, with user-test evidence distinguished from heuristic walkthroughs. |
 | 2026-12-24 | 0.15.51 @ `240423f` | Forked to `regyee/dstack`. Added the Dstack product-discovery, interaction-design, brief-review, and routing skills. Renamed plugin metadata and added installation and sync guidance. |
 | 2026-12-23 | 0.15.51 @ `aa9d1df` | Check on request. Pulled first; no new README edits on origin. No upstream change, no new issues or PRs. #25 not cut down yet; #18 still a draft; watched upstream PRs unchanged. (No check on 12-22: paused for a restart.) |
 | 2026-12-21 | 0.15.51 @ `aa9d1df` | No upstream change since the 0.15.51 sync. No new issues or PRs. #25 not cut down yet; #18 still a draft; watched upstream PRs unchanged. |

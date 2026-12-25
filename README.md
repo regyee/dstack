@@ -9,6 +9,7 @@ Dstack is a user-centered product and engineering stack based on [pstack](https:
 - `dstack-discovery` maps roles, scenarios, tasks, pain points, hypotheses, and value.
 - `dstack-interaction-design` turns user work into role-specific GUI behavior and acceptance scenarios.
 - `dstack-brief-review` checks whether users can act, understand outcomes, and know who owns the next step.
+- `dstack-usability` provides the shared GUI design standard and evaluation criteria for role-based tasks.
 
 Install the Dstack plugin from this repository in Cursor, or install selected skills into supported agents with:
 

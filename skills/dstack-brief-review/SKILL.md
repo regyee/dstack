@@ -7,6 +7,8 @@ description: Review a product brief or prototype for user value, role clarity, a
 
 Review the brief or prototype from the perspective of the people expected to use it. Use this before implementation or when a polished-looking screen does not appear to help users complete work.
 
+When reviewing GUI behavior, use [Dstack usability](../dstack-usability/SKILL.md) as the shared design and evaluation standard.
+
 ## Restate the intended product
 
 In plain language, explain who uses it, in what situation, what task they need to complete, what problem gets in their way, how the product supports their actions, and what outcome creates value. Mark any part that the source material does not establish.

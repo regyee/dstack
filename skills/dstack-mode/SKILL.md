@@ -11,6 +11,7 @@ Use this workflow when a new product, unfamiliar domain, or new feature is still
 
 - If the user, need, or value is unclear, follow [Dstack discovery](../dstack-discovery/SKILL.md).
 - If the need is understood and the people-facing workflow is unclear, follow [Dstack interaction design](../dstack-interaction-design/SKILL.md).
+- If interaction design is underway, apply [Dstack usability](../dstack-usability/SKILL.md) as its design standard. If an interface exists and a role may struggle to recognize the task, choose an action, or understand the result, apply it as the evaluation standard and use the [Usability design and review playbook](../poteto-mode/playbooks/usability-review.md).
 - If a brief or prototype exists and needs a human-usefulness check, follow [Dstack brief review](../dstack-brief-review/SKILL.md).
 - Combine the steps when useful. Do not require a full discovery exercise for a small, well-understood change.
 
