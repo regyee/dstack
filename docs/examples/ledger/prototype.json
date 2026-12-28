@@ -1,0 +1,16 @@
+{
+  "stage": "design",
+  "locale": "en-US",
+  "target": "ledger.html",
+  "bindings": {
+    "sample": "#sample",
+    "all": "#all",
+    "alerts": "#alerts",
+    "rows": "tbody th",
+    "empty": "#empty",
+    "openB": "#b",
+    "title": "h2",
+    "proof": "#proof",
+    "back": "#back"
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "revision": "gauges-01",
+  "role": "Site observer",
+  "goal": "Browse water levels and check the reading behind an alert.",
+  "source": "Synthetic fixture. Gauge A reads 50 cm. Gauge B starts at 92 cm and can change to 60 cm. The alert threshold is 80 cm.",
+  "viewports": [[1280, 800], [390, 844]],
+  "open": ["Observe whether a first-time visitor can find the readings without coaching."],
+  "constraints": [
+    {"id": "R1", "rule": "All gauges remain browsable even when the alert list is empty."},
+    {"id": "R2", "rule": "An observer can check an alert and return to the same filtered records."}
+  ],
+  "scenarios": [
+    {
+      "id": "S1", "name": "Browse with zero alerts", "constraints": ["R1"],
+      "reason": "Routine inspections include normal readings.",
+      "outcome": "At 60 cm for B, the alert count is zero and All gauges shows A and B.",
+      "counterexample": "Clearing the last alert hides the two normal records.",
+      "cognition": [
+        {"id":"C1","kind":"A","question":"Must I clear a hidden filter before browsing?","residual":null,"memory":[]},
+        {"id":"C2","kind":"B","question":"How many readings exceed the limit?","residual":null,"memory":[]}
+      ],
+      "displayed": [{"id":"scope","supports":["C1"]},{"id":"count","supports":["C2"]}],
+      "steps": [
+        {"select": ["sample", "60 cm"], "expect": {"alerts.text": ["Alerts (0)"], "all.pressed": ["true"], "rows.text": ["A", "B"], "overflow": 0}},
+        {"click": "alerts", "expect": {"rows.text": [], "empty.first": [true], "all.actionable": [true]}},
+        {"click": "all", "expect": {"rows.text": ["A", "B"]}}
+      ]
+    },
+    {
+      "id": "S2", "name": "Trace one alert", "constraints": ["R2"],
+      "reason": "An observer needs the original measurement to assess the alert.",
+      "outcome": "The single alert leads to gauge B with its 92 cm reading and 80 cm limit.",
+      "counterexample": "The alert opens gauge A or omits the limit.",
+      "cognition": [
+        {"id":"C1","kind":"C","question":"What triggered this alert?","required":["reading","limit"],
+         "available":["reading","limit"],"outcomes":["inspect","done"],
+         "paths":{"inspect":"Open the source reading","done":"Return to the filtered list"},"memory":[]}
+      ],
+      "steps": [
+        {"expect": {"alerts.text": ["Alerts (1)"], "alerts.actionable": [true]}},
+        {"click": "alerts", "expect": {"rows.text": ["B"], "openB.actionable": [true]}},
+        {"click": "openB", "expect": {"title.text": ["Gauge B"], "proof.text": ["Measured 92 cm at noon. Limit 80 cm."], "proof.first": [true],"clicks":2}}
+      ]
+    },
+    {
+      "id": "S3", "name": "Resume the filter", "constraints": ["R2"],
+      "reason": "Returning to the same row avoids a second search.",
+      "outcome": "Back restores the alert filter with only B visible and focus on View B.",
+      "counterexample": "Back returns to all gauges or loses keyboard focus.",
+      "steps": [
+        {"click": "alerts", "expect": {"alerts.pressed": ["true"], "rows.text": ["B"]}},
+        {"click": "openB", "expect": {"back.actionable": [true]}},
+        {"click": "back", "expect": {"alerts.pressed": ["true"], "rows.text": ["B"], "openB.focused": [true]}}
+      ]
+    }
+  ]
+}

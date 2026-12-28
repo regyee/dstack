@@ -1,19 +1,24 @@
 ---
 name: dstack-mode
-description: Guide early product work from an uncertain idea through user discovery and role-based interaction design to an implementation-ready brief.
+description: Shape new or changed product behavior through discovery, interaction design, usability and brief review. Carry the confirmed scenarios and evidence into implementation.
 ---
 
 # Dstack mode
 
-Use this workflow when a new product, unfamiliar domain, or new feature is still being shaped. Begin from the user's intended outcome, then choose the smallest useful sequence below.
+Use this workflow for new products or changes to what people can see, understand or do. A bug fix restoring agreed behavior or a technical change preserving that behavior can follow its engineering workflow. Revisit product work if the intended behavior changes or is disputed.
 
-## Route the work
+## Check all four areas
 
-- If the user, need, or value is unclear, follow [Dstack discovery](../dstack-discovery/SKILL.md).
-- If the need is understood and the people-facing workflow is unclear, follow [Dstack interaction design](../dstack-interaction-design/SKILL.md).
-- If interaction design is underway, apply [Dstack usability](../dstack-usability/SKILL.md) as its design standard. If an interface exists and a role may struggle to recognize the task, choose an action, or understand the result, apply it as the evaluation standard and use the [Usability design and review playbook](../poteto-mode/playbooks/usability-review.md).
-- If a brief or prototype exists and needs a human-usefulness check, follow [Dstack brief review](../dstack-brief-review/SKILL.md).
-- Combine the steps when useful. Do not require a full discovery exercise for a small, well-understood change.
+Work in one [product brief](references/product-brief-template.md). At **each** check, inspect available material yourself first. Record what is supported, what is missing and how that affects the design. Ask the user only for missing facts or choices that could change the outcome. Record their corrections in the relevant section. Reuse existing answers, identify assumptions and keep exploring reversibly while a decision is open.
+
+Use the linked skills when installed. When working alone use the checks below. A small change can take one line per check, including a reason where a check does not apply.
+
+| Check | Input and work | Output consumed next |
+|---|---|---|
+| 1. [Discovery](../dstack-discovery/SKILL.md) | From goals, examples and sources, identify roles, authority, context, work, obstacles, value and evidence gaps. Include people who only want to browse. | Role and scenario list with sources, hypotheses and user capabilities to preserve. |
+| 2. [Interaction design](../dstack-interaction-design/SKILL.md) | For each scenario decide what to eliminate, automate, assist or leave to the person. Apply usability standards while choosing the interaction. | Rationale, information hierarchy, visible states, actions, feedback, recovery, handoffs and expected outcomes with stable IDs. |
+| 3. [Usability](../dstack-usability/SKILL.md) | Challenge the proposed flow against those expectations. Inspect the actual design structure, change a key fact and test an adverse case. | Expected and observed values, evidence links, design corrections and unresolved human checks by ID. |
+| 4. [Brief review](../dstack-brief-review/SKILL.md) | Review the combined draft from the user's perspective. Reconcile conflicting claims, missing paths, evidence gaps and risks. | A concise revision for human confirmation with traceable checks and explicit limits. |
 
 ## Keep the product chain intact
 
@@ -21,12 +26,18 @@ Carry the role, situation, user task, current obstacle, system support, outcome,
 
 Treat domain claims according to their evidence. Use a plausible hypothesis to move early exploration forward, label it as a hypothesis, and name a practical way to test it. Do not present a plausible role, pain point, or workflow as a confirmed user fact.
 
-Before implementation, make sure the brief describes the relevant user actions and system responses. If implementation is requested while some details remain open, record the uncertainty and proceed with a reversible prototype or the narrowest safe assumption.
+Use the lightest design artifact that can answer the open question. Scriptable claims need observations from the artifact. A written intention alone stays unverified. An interaction prototype can settle a design choice before formal implementation.
 
-Once the product brief is ready, use pstack's `/in-your-own-words` when available to check whether the agent can restate the user, problem, interaction, and intended value. Otherwise use [Dstack brief review](../dstack-brief-review/SKILL.md) for that alignment check. Correct material misunderstandings before implementation.
+## Confirm the revision
 
-Then hand the brief to pstack's `/poteto-mode` when available, or the project's implementation workflow, for architecture, implementation, and engineering verification.
+Restate the goal, interaction, value and highest-risk boundary. Use `/in-your-own-words` if available. Show the revision, open assumptions, unresolved decisions and evidence. Before formal implementation obtain the user's explicit confirmation of that revision. Record the decision and its source. Honor an existing confirmation for the same scope. A model's restatement, passing probe or silence cannot authorize a revision. For design-only requests deliver the brief and stop there.
+
+When a product requirement, authority, intended interaction or success criterion materially changes, invalidate the affected approval and evidence, revise the brief, identify impacted scenarios and tasks, and return the delta for confirmation. Retain unaffected work. A changed build needs fresh evidence even when the product brief remains valid.
 
 ## Handoff
 
 Summarize the user outcome, roles, scenarios, decisions and actions, system behavior, value, evidence, assumptions, and unresolved product choices. Keep the handoff short enough to use as an implementation brief.
+
+Once confirmed and implementation is requested, pass the brief path, revision, decision reference, scenario and constraint IDs, pass conditions, actual design evidence, runnable checks and unresolved items to `/poteto-mode` or the project's implementation workflow. Include the relevant content if files cannot be shared. Keep this pointer with every resume point.
+
+Before dispatch, map every scenario to an owner, task and check. [Check assignment and evidence coverage](references/handoff-checks.md) using the optional local script or the same comparison manually. Retain distinct results for design, development and acceptance. A passing prototype only establishes the observed prototype behavior.

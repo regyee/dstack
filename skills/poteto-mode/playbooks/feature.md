@@ -2,6 +2,13 @@
 
 **You own the design. Plan, review, verify.** Delegate implementation. Stay in the lead.
 
+For new or changed product behavior, use the user-confirmed brief throughout. If it is missing or outdated, return to the product checks in `poteto-mode` before implementing affected work.
+
+- **Plan.** Restate the capabilities to preserve. Map each required scenario to work and an end-to-end check. Put its ID, observable pass condition, constraints and evidence pointers in each relevant worker's scope. Keep responsibility for cross-task outcomes.
+- **Check coverage.** Use `skills/dstack-mode/scripts/check-handoff.cjs` when available, or compare assignments to the brief directly. Report assignment and verification coverage separately, each over all required scenario IDs. List any omitted constraints. Check that each task preserves the intent and close gaps before delegating.
+- **Verify.** During development rerun affected checks on the changed build. At acceptance repeat every required scenario on the candidate. Compare design, development and acceptance observations against the same expectations. Verify actual business effects where the interface alone cannot prove them.
+- **Resolve drift.** Repair implementation defects in engineering. Return interaction failures to design and contradicted assumptions to discovery. For a changed product decision record the reason, revise the brief, obtain user confirmation of the affected scope and update related tasks and checks. Never relax an expectation to match the build.
+
 1. Trace the affected subsystem.
 2. `architect` for the shape.
 3. Write the throughput checkpoint as four todo items. A dimension that genuinely does not apply (single file, no fan-out) keeps its item with `n/a: <reason>` rather than being dropped:
@@ -19,3 +26,5 @@
 Code-coupled work (one feature, one migration) goes to a single owner with the checkpoint inline. That owner fans out internally after the blocking phase. Parent-level fan-out is for slices that produce independent artifacts (audits, cross-subsystem investigations, competing experiments). Rewrite the checkpoint at phase boundaries. Spawn a fresh owner rather than chaining interrupts.
 
 **Reply:** what you built, what you chose and why, the throughput checkpoint, open decisions. Tables for design alternatives.
+
+For product work, link the confirmed revision and scenario results from the delivery report and PR verification. For each ID show expected and observed outcomes, build, evidence and verdict. Separate engineering checks, product scenarios and human observations. Missing or stale evidence stays unverified. A failed or unverified critical scenario blocks acceptance regardless of aggregate coverage.

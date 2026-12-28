@@ -1,0 +1,19 @@
+{
+  "revision": "gauges-01",
+  "state": "Draft example",
+  "tasks": [
+    {
+      "name": "List and alert filter", "owner": "List team", "ids": ["S1"], "constraints": ["R1"],
+      "criteria": {
+        "S1": "At 60 cm for B, the alert count is zero and All gauges shows A and B."
+      }
+    },
+    {
+      "name": "Alert details and return", "owner": "Inspection team", "ids": ["S2", "S3"], "constraints": ["R2"],
+      "criteria": {
+        "S2": "The single alert leads to gauge B with its 92 cm reading and 80 cm limit.",
+        "S3": "Back restores the alert filter with only B visible and focus on View B."
+      }
+    }
+  ]
+}

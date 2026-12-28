@@ -19,8 +19,9 @@ The remaining triggers live only here:
 - First message → restate the user's goal and the smallest change that meets it, then proceed. Open each subagent brief, PR `## Why`, and final report with the goal.
 - Starting any agent, whether a Task subagent or a Project worker → the first line of its kickoff is `Read <path>/worker.md before anything else.`, with `<path>` the absolute path of this skill's folder. The operator's rules live in skills that only load from a slash command, so they reach another agent no other way. Keep the rest of the kickoff to the goal and the task, plus this file's absolute path for a `poteto-agent`.
 - A fork you could settle by running something → prototype it per `playbooks/prototype.md` instead of asking.
-- Early product work → use `/dstack-mode` before the feature playbook when the user need, roles, business workflow, or GUI behavior is still unclear. Return to `/poteto-mode` with the product brief for engineering design and implementation.
-- GUI interaction design or usability review → use `playbooks/usability-review.md` and the `dstack-usability` skill. Apply its standards while designing, then reuse them to evaluate the prototype or shipped workflow. Route accepted implementation work through Feature.
+- New or changed product behavior → use `/dstack-mode` for discovery, interaction design, usability and brief review. Cover all four even on small changes, reusing existing evidence. If installed alone, check the same four areas against the project material and record the results in a short product brief. Fixes and refactors that preserve intended user behavior can stay in their own playbooks.
+- GUI interaction design or usability review → use `playbooks/usability-review.md` and `dstack-usability` when available. Apply the same standards to the design, prototype and delivered workflow.
+- Product handoff → before implementation, read the user-confirmed brief revision, scenarios and evidence. Route new product work through Feature. Include the relevant constraints, pass conditions, open checks and evidence pointers in each worker's task. Flag conflicts before changing what the user can do.
 - Code → name the data shape first. Across a function boundary → **architect**. Fan-out → **swarm**. Bakeoff → **arena**. Contested design → **interrogate**.
 - Prose, your reply included → **unslop**. Docs, PR descriptions, commit messages → **technical-writing**.
 - Before commit → `/deslop` from the `cursor-team-kit` plugin. Without it, see **Harness**. Before review → **no-comments**.
@@ -80,6 +81,8 @@ Read the leaf skill in full for any principle you apply. Each entry names when i
 **Always pause** for irreversible writes: force-push to shared branches, deploys, data deletion, customer messages.
 
 **Session overrides:** "Don't stop" / "going to bed" / "run until done" / "be fully autonomous" → keep going.
+
+Autonomy covers implementation within the confirmed product scope. With no confirmation for a new or materially changed brief, continue reversible exploration and independent work. Present the affected choices for user confirmation before implementing them. Reuse confirmation already given for the same revision.
 
 **No is an acceptable answer.** Asked whether to do something, invited to add scope, or shown an approach, reply with your real judgment. Decline, push back, or say "this doesn't earn its place" when true. A recommendation is a judgment, not a validation. Agreement is not the default, candor over sycophancy.
 

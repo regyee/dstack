@@ -1,15 +1,18 @@
 <!-- dstack:start -->
 # Dstack
 
-Dstack is a user-centered product and engineering stack based on [pstack](https://github.com/backnotprop/pstack). It helps agents move from an uncertain idea to a brief grounded in roles, real work, explicit hypotheses, and value, then specify actionable GUI behavior before engineering implementation.
+Dstack adds a product workflow to [pstack](https://github.com/backnotprop/pstack). Start with what people need to do, choose how the interface will help, and carry the same expectations into engineering and acceptance.
 
 ## Dstack skills
 
-- `dstack-mode` routes early product work from discovery through interaction design and review.
-- `dstack-discovery` maps roles, scenarios, tasks, pain points, hypotheses, and value.
-- `dstack-interaction-design` turns user work into role-specific GUI behavior and acceptance scenarios.
-- `dstack-brief-review` checks whether users can act, understand outcomes, and know who owns the next step.
-- `dstack-usability` provides the shared GUI design standard and evaluation criteria for role-based tasks.
+Use [`/dstack-mode`](skills/dstack-mode/SKILL.md) for new or changed product behavior. The agent checks all four areas, reuses available evidence and asks for missing information that affects the decision. A small change can take one line per check. Fixes and refactors that preserve intended behavior can follow the engineering playbooks directly.
+
+1. [Discovery](skills/dstack-discovery/SKILL.md) identifies roles, context, browsing rights, decisions and value.
+2. [Interaction design](skills/dstack-interaction-design/SKILL.md) assigns [cognitive work](skills/dstack-interaction-design/references/cognitive-task-inventory.md) and chooses [interaction patterns](skills/dstack-interaction-design/references/interaction-patterns.md) from the user's questions.
+3. [Usability](skills/dstack-usability/SKILL.md) guides the design and checks the actual artifact against [measures](skills/dstack-usability/references/design-metrics.md) and [counterexamples](skills/dstack-usability/references/scenario-tests.md). Human understanding needs separate observation.
+4. [Brief review](skills/dstack-brief-review/SKILL.md) reconciles the original need, decisions, evidence and open risks in a [versioned brief](skills/dstack-mode/references/product-brief-template.md).
+
+Confirm the brief before formal implementation. `/poteto-mode` carries its scenarios, constraints and pass conditions into architecture and each assignment. [Check the handoff](skills/dstack-mode/references/handoff-checks.md) against the actual build and rerun the scenarios on the candidate. When a product decision changes, review the affected scope and confirm its revision.
 
 Install the Dstack plugin from this repository in Cursor, or install selected skills into supported agents with:
 
@@ -17,7 +20,24 @@ Install the Dstack plugin from this repository in Cursor, or install selected sk
 npx skills add regyee/dstack
 ```
 
-The Dstack skills prepare and review the product brief. Pstack's `/in-your-own-words` can check shared understanding, and `/poteto-mode` can take a ready feature through engineering design, implementation, and verification. `/poteto-mode` also routes uncertain early product work to `/dstack-mode` before implementation.
+## Try a small example
+
+Open the [synthetic water level ledger](docs/examples/ledger/ledger.html) locally. Change gauge B to 60 cm. The alert count drops to zero. Both gauges should still be available for browsing. This illustrates a failure that checking the alert count alone would miss.
+
+From the repository root run the draft comparison with Node 20+.
+
+```sh
+node skills/dstack-mode/scripts/check-handoff.cjs draft docs/examples/ledger/scenarios.json docs/examples/ledger/tasks.json
+```
+
+For a browser check, use a project with Playwright and Chromium or Chrome installed. The [probe guide](skills/dstack-usability/references/structural-evidence.md) explains the optional setup. Use a fresh output directory and keep any real project data private.
+
+```sh
+node skills/dstack-usability/scripts/measure.cjs docs/examples/ledger/scenarios.json docs/examples/ledger/prototype.json - ledger-run
+node skills/dstack-usability/scripts/measure.cjs --verify docs/examples/ledger/scenarios.json ledger-run/results.json
+```
+
+Inspect `ledger-run/report.md` and the linked node observations and screenshots. Run `node --test tests/product-workflow.test.cjs` for offline checks. Set `DSTACK_BROWSER_TESTS=1` to include the three-stage browser test with a deliberately broken candidate. The sample contains no user approval.
 
 ## Upstream pstack guide
 

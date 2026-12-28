@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Water level ledger</title>
+<style>
+  body { max-width: 36rem; margin: 8vh auto; padding: 0 1rem; color: #193541; font: 1rem/1.5 system-ui, sans-serif; }
+  button, select { font: inherit; color: #005e62; background: white; border: 1px solid #87a6aa; border-radius: 5px; padding: .5rem .75rem; cursor: pointer; }
+  [aria-pressed=true] { background: #005e62; color: white; }
+  :focus-visible { outline: 3px solid #2471cc; outline-offset: 2px; }
+  table { width: 100%; text-align: left; border-collapse: collapse; margin: 1rem 0; }
+  th, td { padding: .75rem .25rem; border-bottom: 1px solid #ccdadd; }
+  td:last-child, th:last-child { text-align: right; }
+  footer { margin-top: 2rem; color: #4b6570; }
+</style>
+<main>
+  <h1>Water level ledger</h1>
+  <p>Readings above 80 cm trigger an alert.</p>
+  <section id="list" aria-label="Gauge readings">
+    <button id="all">All gauges</button>
+    <button id="alerts"></button>
+    <table>
+      <thead><tr><th>Gauge</th><th>Level</th><th>Record</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">A</th><td>50 cm</td><td><button id="a">View A</button></td></tr>
+        <tr><th scope="row">B</th><td id="level"></td><td><button id="b">View B</button></td></tr>
+      </tbody>
+    </table>
+    <p id="empty" hidden>No alerts. Choose All gauges to browse the readings.</p>
+  </section>
+  <section id="detail" hidden>
+    <h2></h2><p id="proof"></p><button id="back">Back to readings</button>
+  </section>
+</main>
+<footer><label>Sample for B <select id="sample"><option>92 cm</option><option>60 cm</option></select></label></footer>
+<script>
+  const get = id => document.getElementById(id);
+  let alertsOnly = false;
+  let opener;
+  function showList() {
+    get('detail').hidden = true;
+    get('list').hidden = false;
+    get('level').textContent = get('sample').value;
+    const hasAlert = parseInt(get('sample').value, 10) > 80;
+    get('alerts').textContent = hasAlert ? 'Alerts (1)' : 'Alerts (0)';
+    get('alerts').setAttribute('aria-pressed', alertsOnly);
+    get('all').setAttribute('aria-pressed', !alertsOnly);
+    for (const row of document.querySelectorAll('tbody tr')) {
+      const isAlert = parseInt(row.cells[1].textContent, 10) > 80;
+      row.hidden = alertsOnly && !isAlert;
+    }
+    get('empty').hidden = !alertsOnly || hasAlert;
+  }
+  get('all').onclick = () => { alertsOnly = false; showList(); };
+  get('alerts').onclick = () => { alertsOnly = true; showList(); };
+  get('sample').onchange = showList;
+  for (const button of document.querySelectorAll('td button')) {
+    button.onclick = () => {
+      opener = button;
+      const cells = button.closest('tr').cells;
+      document.querySelector('h2').textContent = 'Gauge ' + cells[0].textContent;
+      get('proof').textContent = 'Measured ' + cells[1].textContent + ' at noon. Limit 80 cm.';
+      get('list').hidden = true;
+      get('detail').hidden = false;
+      get('back').focus();
+    };
+  }
+  get('back').onclick = () => { showList(); opener.focus(); };
+  showList();
+</script>
+</html>

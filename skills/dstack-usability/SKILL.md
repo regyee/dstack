@@ -1,6 +1,6 @@
 ---
 name: dstack-usability
-description: Design or review GUI interactions against a real user's task so the purpose, next action, and outcome are easy to understand.
+description: Design and evaluate GUI workflows for browsing, decisions and action. Measure observable design claims against an actual artifact, test counterexamples and flag user understanding that still needs observation.
 ---
 
 # Dstack usability
@@ -17,7 +17,7 @@ Use the same standards when proposing an interaction and when judging one:
 
 | Standard | Design behavior | Review question |
 |---|---|---|
-| Make purpose and next action apparent | Give the page a clear purpose, current state, and prominent next step. | Can the role tell why they are here and what they can do next? |
+| Make purpose and next action apparent | Show current scope, state and relevant actions. Allow people to browse and leave without a decision. | Can the role tell why they are here, how to inspect records and what they can do next? |
 | Support scanning | Put task-critical status, evidence, and choices in a visible hierarchy. | Can the person find what matters without reading everything? |
 | Use recognizable language and controls | Label actions in terms users understand and follow established conventions where they fit. | Does the control look and read like the action it performs? |
 | Reduce avoidable decisions | Keep the user's attention on business judgment. Do not minimize clicks at the cost of clear, low-effort steps. | Is the person deciding about the work, or figuring out how the interface works? |
@@ -29,9 +29,16 @@ Use the same standards when proposing an interaction and when judging one:
 ## Apply the standards
 
 1. Name the role, situation, task, and observable completion state. Use a representative scenario from the brief, product, or domain material. Mark assumptions about user behavior or business rules.
-2. For **design**, map the task into page purpose, visible information, available action, system response, and next owner. Recommend a coherent interaction that meets the standards. If a design choice is uncertain and an experiment can settle it, use the Prototype playbook to compare options.
+2. For **design**, map the task into page purpose, visible information, available action, system response, and next owner. Recommend a coherent interaction that meets the standards. If an experiment can settle a disputed choice, compare sketches or prototypes on the same scenario. Use the Prototype playbook when available.
 3. For **review**, walk the actual interface from entry to completion. At each step, record what the user sees, what action appears available, what decision is required, what the system does, and what the user can tell afterward.
 4. Check the real artifact on the relevant surface. When a representative user can participate, give them a concrete task without coaching and observe where they pause, choose the wrong action, ask for help, or fail to finish. Otherwise perform a documented walkthrough and label it as a heuristic review, not user validation.
+
+## Measure the design
+
+1. Pick [indicators](references/design-metrics.md) that could change the design. Set the expected values, scope and critical errors before inspecting it. Preserve the scenario and constraint IDs from the brief, or assign an ID when working independently.
+2. For scriptable claims, obtain [structural evidence](references/structural-evidence.md) from the actual design artifact. Save raw observations by revision, actual and expected values, and evidence locations. Use the same checks on each later build and collect fresh evidence. Missing observations remain unverified.
+3. Run [scenario tests](references/scenario-tests.md). Change a relevant fact and check a deliberately broken copy when practical. For comprehension, use an independent unprompted interpretation check and distinguish model predictions from human observations.
+4. A harmful misunderstanding or unconfirmed irreversible effect blocks acceptance of the affected scenario regardless of aggregate scores. Report open critical checks, next owner and retest conditions separately.
 
 ## Give a recommendation
 
